@@ -1,59 +1,55 @@
-import React from 'react';
-import FontAwesome from '@expo/vector-icons/FontAwesome';
-import { Link, Tabs } from 'expo-router';
-import { Pressable } from 'react-native';
+import { Tabs } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { View, TouchableOpacity, Text } from 'react-native';
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
-
-// You can explore the built-in icon families and icons on the web at https://icons.expo.fyi/
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
+        headerShown: false,
+        tabBarShowLabel: false,
+        tabBarStyle: {
+          backgroundColor: 'rgba(255,255,255,0.9)',
+          borderTopWidth: 0,
+          elevation: 5,
+          position: 'absolute',
+          bottom: 10,
+          left: 20,
+          right: 20,
+          borderRadius: 20,
+          height: 60,
+        },
       }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable>
-                {({ pressed }) => (
-                  <FontAwesome
-                    name="info-circle"
-                    size={25}
-                    color={Colors[colorScheme ?? 'light'].text}
-                    style={{ marginRight: 15, opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="two"
-        options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => <TabBarIcon name="code" color={color} />,
-        }}
-      />
+      <Tabs.Screen name="index" options={{
+        title: 'Home',
+        tabBarIcon: ({ color, focused }) => (
+          <Ionicons name={focused ? 'home' : 'home-outline'} size={26} color={color || '#FF8BA7'} />
+        ),
+      }} />
+      <Tabs.Screen name="create" options={{
+        title: 'Match',
+        tabBarIcon: ({ color, focused }) => (
+          <Ionicons name={focused ? 'heart' : 'heart-outline'} size={28} color={color || '#F6A5C0'} />
+        ),
+      }} />
+      <Tabs.Screen name="chat" options={{
+        title: 'Chat',
+        tabBarIcon: ({ color, focused }) => (
+          <Ionicons name={focused ? 'chatbubble' : 'chatbubble-outline'} size={26} color={color || '#FF8BA7'} />
+        ),
+      }} />
+      <Tabs.Screen name="jelajah" options={{
+        title: 'Jelajah',
+        tabBarIcon: ({ color, focused }) => (
+          <Ionicons name={focused ? 'compass' : 'compass-outline'} size={26} color={color || '#FF8BA7'} />
+        ),
+      }} />
+      <Tabs.Screen name="two" options={{
+        title: 'Profile',
+        tabBarIcon: ({ color, focused }) => (
+          <Ionicons name={focused ? 'person' : 'person-outline'} size={24} color={color || '#A17CF3'} />
+        ),
+      }} />
     </Tabs>
   );
 }

@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "diary-app",
-    "slug": "diary-app",
+    "name": "Lova",
+    "slug": "lova-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "diaryapp",
+    "scheme": "lovaapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
